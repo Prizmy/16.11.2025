@@ -1,0 +1,6 @@
+build/
+data.json
+*.pdf
+*.test
+.DS_Store
+

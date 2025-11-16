@@ -1,0 +1,80 @@
+{
+	"info": {
+		"_postman_id": "workmate-api-collection",
+		"name": "Workmate API",
+		"description": "Коллекция запросов для тестирования веб-сервера проверки статуса интернет-ресурсов",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Check Links",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"links\": [\"google.com\", \"malformedlink.gg\"]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/check",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"check"
+					]
+				},
+				"description": "Проверка статуса ссылок. Возвращает статус каждой ссылки и номер набора."
+			},
+			"response": []
+		},
+		{
+			"name": "Get PDF Report",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"links_list\": [1, 2]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/report",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"report"
+					]
+				},
+				"description": "Получение PDF отчета по номерам наборов ссылок. В настройках ответа выберите 'Send and Download' чтобы сохранить PDF файл."
+			},
+			"response": []
+		}
+	]
+}
